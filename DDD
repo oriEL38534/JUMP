@@ -1,0 +1,111 @@
+-- בדיקת PlaceId למשחק Blade Ball
+if game.PlaceId ~= 13772392152 then
+	warn("הסקריפט מיועד ל-Blade Ball בלבד!")
+	return
+end
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- הסרת ממשק ישן במידה וקיים
+local pGui = player:WaitForChild("PlayerGui")
+if pGui:FindFirstChild("SpeedMenu") then
+	pGui.SpeedMenu:Destroy()
+end
+
+-- יצירת הממשק הוויזואלי
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "SpeedMenu"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = pGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 230, 0, 360)
+frame.Position = UDim2.new(0.05, 0, 0.25, 0)
+frame.BackgroundColor3 = Color3.fromRGB(12, 10, 24)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+local frameCorner = Instance.new("UICorner")
+frameCorner.CornerRadius = UDim.new(0, 14)
+frameCorner.Parent = frame
+
+local frameStroke = Instance.new("UIStroke")
+frameStroke.Color = Color3.fromRGB(0, 220, 255)
+frameStroke.Thickness = 2
+frameStroke.Parent = frame
+
+-- כותרת
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 35)
+title.Text = "✦ SPEED & JUMP ✦"
+title.TextColor3 = Color3.fromRGB(0, 240, 255)
+title.BackgroundTransparency = 1
+title.TextSize = 15
+title.Font = Enum.Font.GothamBold
+title.Parent = frame
+
+-- פונקציה לעדכון ערכים בדמות
+local function updateHumanoidProperty(prop, value)
+	local char = player.Character or player.CharacterAdded:Wait()
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if hum then
+		hum.UseJumpPower = true
+		hum[prop] = value
+	end
+end
+
+-- פונקציה ליצירת כפתור בממשק
+local function createButton(text, posY, action)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0.9, 0, 0, 32)
+	btn.Position = UDim2.new(0.05, 0, 0, posY)
+	btn.Text = text
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.BackgroundColor3 = Color3.fromRGB(25, 22, 50)
+	btn.TextSize = 12
+	btn.Font = Enum.Font.GothamMedium
+	btn.Parent = frame
+
+	local btnCorner = Instance.new("UICorner")
+	btnCorner.CornerRadius = UDim.new(0, 8)
+	btnCorner.Parent = btn
+
+	btn.MouseButton1Click:Connect(action)
+end
+
+-- כותרת סקציית מהירות
+local speedTitle = Instance.new("TextLabel")
+speedTitle.Size = UDim2.new(1, 0, 0, 20)
+speedTitle.Position = UDim2.new(0, 0, 0, 35)
+speedTitle.Text = "--- מהירות ---"
+speedTitle.TextColor3 = Color3.fromRGB(150, 150, 200)
+speedTitle.BackgroundTransparency = 1
+speedTitle.TextSize = 11
+speedTitle.Font = Enum.Font.Gotham
+speedTitle.Parent = frame
+
+-- כפתורי מהירות
+createButton("🚀 מהירות 30", 55, function() updateHumanoidProperty("WalkSpeed", 30) end)
+createButton("⚡ מהירות 100", 90, function() updateHumanoidProperty("WalkSpeed", 100) end)
+createButton("🌌 מהירות 200", 125, function() updateHumanoidProperty("WalkSpeed", 200) end)
+createButton("🛸 איפוס מהירות (16)", 160, function() updateHumanoidProperty("WalkSpeed", 16) end)
+
+-- כותרת סקציית קפיצה
+local jumpTitle = Instance.new("TextLabel")
+jumpTitle.Size = UDim2.new(1, 0, 0, 20)
+jumpTitle.Position = UDim2.new(0, 0, 0, 195)
+jumpTitle.Text = "--- קפיצה ---"
+jumpTitle.TextColor3 = Color3.fromRGB(150, 150, 200)
+jumpTitle.BackgroundTransparency = 1
+jumpTitle.TextSize = 11
+jumpTitle.Font = Enum.Font.Gotham
+jumpTitle.Parent = frame
+
+-- כפתורי קפיצה (30 עד 200)
+createButton("🦘 קפיצה 30", 215, function() updateHumanoidProperty("JumpPower", 30) end)
+createButton("🦘 קפיצה 100", 250, function() updateHumanoidProperty("JumpPower", 100) end)
+createButton("🦘 קפיצה 200", 285, function() updateHumanoidProperty("JumpPower", 200) end)
+createButton("🔄 איפוס קפיצה (50)", 320, function() updateHumanoidProperty("JumpPower", 50) end)
